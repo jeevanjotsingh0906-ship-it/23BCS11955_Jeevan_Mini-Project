@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home - Student Portal</title>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <script>
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+    function logout(){ localStorage.removeItem("loggedIn"); window.location.href="login.html"; }
+  </script>
+
+  <div class="overlay">
+    <nav>
+      <div><strong>Student Portal</strong></div>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="student.html">Student Details</a>
+        <a href="marks.html">Marks</a>
+        <a href="leave.html">Leave</a>
+        <a href="elearning.html">E-Learning</a>
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+    </nav>
+
+    <div class="title">Welcome to the Student Portal</div>
+    <div class="subtitle">Quick access to your daily tasks and learning content</div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Attendance</h3>
+        <p>Mark and review classroom attendance.</p>
+        <div class="actions">
+          <a class="btn" href="attendance.html">Open</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Student Details</h3>
+        <p>Browse student profiles and basic info.</p>
+        <div class="actions">
+          <a class="btn" href="student.html">Open</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Marks</h3>
+        <p>Enter marks and auto-assign grade sections.</p>
+        <div class="actions">
+          <a class="btn" href="marks.html">Open</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Leave</h3>
+        <p>Submit and manage leave requests.</p>
+        <div class="actions">
+          <a class="btn" href="leave.html">Open</a>
+        </div>
+      </div>
+
+      <!-- E-Learning Card -->
+      <div class="card">
+        <h3>E-Learning</h3>
+        <p>Study material for Java: Core → OOP → Collections → Threads → JDBC → Spring.</p>
+        <div class="actions">
+          <a class="btn" href="elearning.html">Start Java</a>
+          <a class="btn secondary" href="elearning.html#collections">Skip to Collections</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

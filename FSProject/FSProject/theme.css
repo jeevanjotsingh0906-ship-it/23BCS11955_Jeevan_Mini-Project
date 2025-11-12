@@ -1,0 +1,125 @@
+/* ===== Global Theme (shared across all pages) ===== */
+:root{
+  --bg-image: url('https://images.unsplash.com/photo-1601956178385-9f5391e1106e');
+  --text: #ffffff;
+  --overlay: rgba(0,0,0,0.6);
+  --panel: rgba(255,255,255,0.12);
+  --panel-border: rgba(255,255,255,0.12);
+  --panel-strong: rgba(255,255,255,0.18);
+  --brand: #4CAF50;
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg-image) no-repeat center center / cover fixed;
+  min-height:100%;
+}
+
+.overlay{
+  background: var(--overlay);
+  min-height: 100vh;
+  padding: 40px;
+  backdrop-filter: blur(0px);
+}
+
+/* Top navigation */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background: var(--panel-strong);
+  padding: 10px 20px;
+  border-radius:10px;
+  margin-bottom: 30px;
+}
+nav a{
+  color: var(--text);
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: 700;
+}
+nav a:hover{ text-decoration: underline; }
+
+/* Headings */
+.title{
+  text-align:center;
+  margin:50px 0 10px;
+  font-size:40px;
+}
+.subtitle{
+  text-align:center;
+  opacity:.9;
+  margin-bottom:30px;
+}
+
+/* Cards & buttons */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin-top:30px;
+}
+
+.card{
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius:12px;
+  padding:20px;
+  backdrop-filter: blur(2px);
+}
+.card h3{ margin:0 0 8px; }
+.card p{ margin:0 0 12px; opacity:.9; }
+.card .actions{ display:flex; gap:10px; flex-wrap:wrap; }
+
+.btn{
+  display:inline-block;
+  padding:10px 16px;
+  border:none;
+  border-radius:8px;
+  background: var(--brand);
+  color:#fff;
+  cursor:pointer;
+  font-weight:700;
+}
+.btn.secondary{ background: var(--panel-strong); }
+.btn:hover{ opacity:.95; }
+
+/* Tables (unify look) */
+table{
+  width:100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border-radius:12px;
+  overflow:hidden;
+}
+th, td{
+  padding:14px;
+  border: 1px solid var(--panel-strong);
+  text-align:center;
+}
+th{ background: var(--panel-strong); }
+
+/* Forms (unify look) */
+input, textarea, select{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  background: rgba(255,255,255,0.15);
+  color:#fff;
+}
+label{ display:block; margin-top:12px; font-weight:600; }
+
+/* Utilities */
+.center{ text-align:center; }
+.hidden{ display:none; }
+
+/* Make small screens comfy */
+@media (max-width: 768px){
+  .title{ font-size: 32px; }
+  th, td{ padding:10px; }
+}

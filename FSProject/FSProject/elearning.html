@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E-Learning – Java</title>
+
+  <!-- Shared theme (optional but recommended) -->
+  <link rel="stylesheet" href="theme.css" />
+
+  <!-- Safe fallback styles (works even without theme.css) -->
+  <style>
+    :root{
+      --text:#fff; --panel:rgba(255,255,255,.12); --panel-strong:rgba(255,255,255,.18); --brand:#4CAF50;
+    }
+    body{background: url('https://images.unsplash.com/photo-1601956178385-9f5391e1106e') no-repeat center/cover fixed; color:var(--text); margin:0; font-family:Arial, sans-serif;}
+    .overlay{background: rgba(0,0,0,.75); min-height:100vh; padding:32px;}
+    nav{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.1);padding:12px 20px;border-radius:10px;margin-bottom:24px}
+    nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:700}
+    nav a:hover{text-decoration:underline}
+    h1{text-align:center;margin:28px 0 8px}
+    .desc{text-align:center;opacity:.9;margin-bottom:22px}
+    .progress-wrap{max-width:1000px;margin:12px auto 18px}
+    .progress-label{display:flex;justify-content:space-between;font-size:.95rem;opacity:.9;margin-bottom:6px}
+    .progress{height:12px;width:100%;background:var(--panel-strong);border-radius:999px;overflow:hidden}
+    .progress>div{height:100%;width:0%;background:var(--brand);transition:width .35s ease}
+    .search{max-width:1000px;margin:0 auto 18px;display:flex;gap:10px}
+    .search input{flex:1;padding:12px;border-radius:10px;border:none;background:rgba(255,255,255,.15);color:#fff}
+    .btn{padding:10px 16px;border:none;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
+    .btn.secondary{background:rgba(255,255,255,.2)}
+    .grid{max-width:1000px;margin:20px auto;display:grid;gap:14px}
+    details{background:var(--panel);border:1px solid var(--panel-strong);border-radius:12px;padding:12px 14px}
+    summary{cursor:pointer;font-size:1.05rem;font-weight:700}
+    .topic{margin:10px 0;padding:10px;background:rgba(255,255,255,.08);border-radius:8px}
+    .topic h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+    .topic p{margin:0 0 8px;opacity:.95}
+    .meta{font-size:.9rem;opacity:.9;margin-bottom:6px}
+    .tag{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.18);margin-right:6px;font-size:.85rem}
+    .topic.done{outline:2px solid #2e7d32; box-shadow:0 0 0 2px rgba(46,125,50,.25) inset}
+    .quiz{margin:12px 0;padding:12px;background:rgba(0,0,0,.25);border-radius:10px}
+    .quiz h4{margin:0 0 8px}
+    .q{margin:10px 0;padding:10px;background:rgba(255,255,255,.06);border-radius:8px}
+    .q p{margin:0 0 6px}
+    .q label{display:block;margin:4px 0;cursor:pointer}
+    .score{margin-top:10px;font-weight:700}
+    .badge{display:inline-block;padding:4px 8px;background:rgba(255,255,255,.2);border-radius:999px;margin-left:8px;font-size:.85rem}
+    .ok{background:#2e7d32}
+    .warn{background:#a26506}
+    .fail{background:#8b1e1e}
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <nav>
+      <div><strong>Student Portal</strong></div>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="student.html">Student Details</a>
+        <a href="marks.html">Marks</a>
+        <a href="leave.html">Leave</a>
+        <a href="elearning.html">E-Learning</a>
+        <a href="#" id="logoutLink">Logout</a>
+      </div>
+    </nav>
+
+    <h1>Java E-Learning</h1>
+    <p class="desc">Curated study flow with topic tracking, quizzes, and a persistent progress bar.</p>
+
+    <!-- Overall Progress -->
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Overall Progress</span>
+        <span id="overallPct">0%</span>
+      </div>
+      <div class="progress"><div id="bar" style="width:0%"></div></div>
+      <div id="breakdown" style="margin-top:6px; opacity:.9; font-size:.95rem;">Topics: 0/0 • Quizzes: 0/0</div>
+    </div>
+
+    <!-- Search -->
+    <div class="search">
+      <input id="q" type="text" placeholder="Search topics or quiz content…"/>
+      <button class="btn" id="searchBtn" type="button">Search</button>
+    </div>
+
+    <!-- Content -->
+    <div class="grid">
+      <details open>
+        <summary>Core Java Basics</summary>
+        <div class="topic" data-topic-id="intro-java">
+          <h4>Java Intro & Setup <button class="btn markbtn" type="button">Mark as Completed</button></h4>
+          <p>JDK vs JRE, JVM, compiling & running, project structure, basic I/O, variables, data types.</p>
+          <div class="meta"><span class="tag">Core</span><span class="tag">Beginner</span></div>
+        </div>
+        <div class="topic" data-topic-id="flow-java">
+          <h4>Control Flow <button class="btn markbtn" type="button">Mark as Completed</button></h4>
+          <p>if/else, switch, loops, break/continue, scope rules.</p>
+          <div class="meta"><span class="tag">Core</span></div>
+        </div>
+        <div id="quiz_core"></div>
+      </details>
+
+      <details open>
+        <summary id="oop">OOP in Java</summary>
+        <div class="topic" data-topic-id="oop-pillars">
+          <h4>OOP Pillars <button class="btn markbtn" type="button">Mark as Completed</button></h4>
+          <p>Encapsulation, Inheritance, Polymorphism, Abstraction with concise examples.</p>
+          <div class="meta"><span class="tag">OOP</span><span class="tag">Core</span></div>
+        </div>
+        <div class="topic" data-topic-id="classes-objects">
+          <h4>Classes, Objects & Access Modifiers <button class="btn markbtn" type="button">Mark as Completed</button></h4>
+          <p>Constructors, this/super, overloading/overriding, public/private/protected.</p>
+          <div class="meta"><span class="tag">OOP</span></div>
+        </div>
+        <div id="quiz_oop"></div>
+      </details>
+
+      <details open>
+        <summary id="collections">Collections & Generics</summary>
+        <div class="topic" data-topic-id="collections-intro">
+          <h4>Collections Overview <button class="btn markbtn" type="button">Mark as Completed</button></h4>
+          <p>List, Set, Map; ArrayList vs LinkedList; HashSet vs TreeSet; HashMap vs LinkedHashMap vs TreeMap.</p>
+          <div class="meta"><span class="tag">DS</span><span class="tag">Generics</span></div>
+        </div>
+        <div class="topic" data-topic-id="generics">
+          <h4>Generics & Wildcards <button class="btn markbtn" type="button">Mark as Completed</button></h4>
+          <p>&lt;T&gt;, ? extends / ? super, type erasure basics.</p>
+          <div class="meta"><span class="tag">Generics</span></div>
+        </div>
+        <div class="topic" data-topic-id="streams">
+          <h4>Streams & Lambda <button class="btn markbtn" type="button">Mark as Completed</button></h4>
+          <p>map/filter/reduce, method references, Optional, collectors.</p>
+          <div class="meta"><span class="tag">Java 8+</span></div>
+        </div>
+        <div id="quiz_collections"></div>
+      </details>
+
+      <details>
+        <summary>Exceptions & I/O</summary>
+        <div class="topic" data-topic-id="exceptions">
+          <h4>Exception Handling <button class="btn markbtn" type="button">Mark as Completed</button></h4>
+          <p>Checked vs unchecked, try-with-resources, custom exceptions, best practices.</p>
+          <div class="meta"><span class="tag">Core</span></div>
+        </div>
+        <div class="topic" data-topic-id="io-nio">
+          <h4>File I/O & NIO.2 <button class="btn markbtn" type="button">Mark as Completed</button></h4>
+          <p>java.io vs java.nio.file, Paths/Files, buffered streams, read/write files.</p>
+          <div class="meta"><span class="tag">I/O</span></div>
+        </div>
+        <div id="quiz_exceptions"></div>
+      </details>
+
+      <details>
+        <summary>Multithreading</summary>
+        <div class="topic" data-topic-id="threads">
+          <h4>Threads & Concurrency <button class="btn markbtn" type="button">Mark as Completed</button></h4>
+          <p>Thread lifecycle, Runnable/Thread, synchronization, locks, executors, futures.</p>
+          <div class="meta"><span class="tag">Concurrency</span></div>
+        </div>
+        <div id="quiz_threads"></div>
+      </details>
+
+      <details>
+        <summary>JDBC Basics</summary>
+        <div class="topic" data-topic-id="jdbc">
+          <h4>JDBC API <button class="btn markbtn" type="button">Mark as Completed</button></h4>
+          <p>DriverManager, Connection, PreparedStatement, ResultSet; transactions & batch updates.</p>
+          <div class="meta"><span class="tag">Database</span></div>
+        </div>
+        <div id="quiz_jdbc"></div>
+      </details>
+
+      <details>
+        <summary>Spring Basics</summary>
+        <div class="topic" data-topic-id="spring">
+          <h4>Spring Core (IOC/DI) <button class="btn markbtn" type="button">Mark as Completed</button></h4>
+          <p>ApplicationContext, @Component/@Service/@Repository, @Autowired, configuration, profiles.</p>
+          <div class="meta"><span class="tag">Spring</span></div>
+        </div>
+        <div class="topic" data-topic-id="spring-web">
+          <h4>Spring Web (MVC) <button class="btn markbtn" type="button">Mark as Completed</button></h4>
+          <p>@RestController, @GetMapping, request/response, validation, exception handlers.</p>
+          <div class="meta"><span class="tag">Spring</span></div>
+        </div>
+        <div id="quiz_spring"></div>
+      </details>
+    </div>
+  </div>
+
+  <script>
+    // Guard + logout wire-up after DOM is ready
+    document.addEventListener("DOMContentLoaded", function () {
+      if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+        return;
+      }
+      var logoutA = document.getElementById("logoutLink");
+      if (logoutA) {
+        logoutA.addEventListener("click", function (e) {
+          e.preventDefault();
+          localStorage.removeItem("loggedIn");
+          window.location.href = "login.html";
+        });
+      }
+
+      // ----- Storage keys -----
+      var TOPIC_KEY = "java_progress";
+      var QUIZ_KEY  = "java_quiz_scores"; // { moduleId: {score, total, ts} }
+
+      // Load saved state
+      var topicProgress = {};
+      try { topicProgress = JSON.parse(localStorage.getItem(TOPIC_KEY) || "{}"); } catch(e) { topicProgress = {}; }
+      var quizScores = {};
+      try { quizScores = JSON.parse(localStorage.getItem(QUIZ_KEY)  || "{}"); } catch(e) { quizScores = {}; }
+
+      // Topics in progress calc
+      var TOPICS = [
+        "intro-java","flow-java",
+        "oop-pillars","classes-objects",
+        "collections-intro","generics","streams",
+        "exceptions","io-nio",
+        "threads",
+        "jdbc",
+        "spring","spring-web"
+      ];
+      // Quiz modules
+      var MODULES = ["core","oop","collections","exceptions","threads","jdbc","spring"];
+
+      // Event delegation for all mark buttons
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest(".markbtn");
+        if (!btn) return;
+        var topicEl = btn.closest(".topic");
+        if (!topicEl) return;
+        var id = topicEl.getAttribute("data-topic-id");
+        if (!id) return;
+        toggleDone(id);
+      });
+
+      // Also add direct listeners to existing buttons (fallback)
+      Array.prototype.forEach.call(document.querySelectorAll(".topic .markbtn"), function(btn){
+        btn.addEventListener("click", function(e){
+          e.preventDefault();
+          e.stopPropagation();
+          var topicEl = btn.closest(".topic");
+          if (!topicEl) return;
+          var id = topicEl.getAttribute("data-topic-id");
+          if (!id) return;
+          toggleDone(id);
+        });
+      });
+
+      function toggleDone(id) {
+        topicProgress[id] = !topicProgress[id];
+        try { localStorage.setItem(TOPIC_KEY, JSON.stringify(topicProgress)); } catch(e){}
+        renderTopicStates();
+        renderOverallProgress();
+      }
+
+      function renderTopicStates() {
+        Array.prototype.forEach.call(document.querySelectorAll(".topic"), function(el){
+          var id = el.getAttribute("data-topic-id");
+          var done = !!topicProgress[id];
+          if (done) el.classList.add("done"); else el.classList.remove("done");
+          var btn = el.querySelector(".markbtn");
+          if (btn) btn.textContent = done ? "Mark as Incomplete" : "Mark as Completed";
+        });
+      }
+
+      function percent(n, d){ return d ? Math.round((n/d)*100) : 0; }
+
+      function getTopicCompletion() {
+        var done = TOPICS.filter(function(t){ return !!topicProgress[t]; }).length;
+        return { done: done, total: TOPICS.length };
+      }
+      function getQuizCompletion() {
+        var done = 0;
+        MODULES.forEach(function(m){
+          if (quizScores[m] && typeof quizScores[m].score !== "undefined") done++;
+        });
+        return { done: done, total: MODULES.length };
+      }
+
+      function renderOverallProgress() {
+        var t = getTopicCompletion();
+        var q = getQuizCompletion();
+        var topicPct = percent(t.done, t.total);
+        var quizPct  = percent(q.done, q.total);
+        var overall  = Math.round(topicPct * 0.7 + quizPct * 0.3);
+
+        var pctEl = document.getElementById("overallPct");
+        var barEl = document.getElementById("bar");
+        var brkEl = document.getElementById("breakdown");
+        if (pctEl) pctEl.textContent = overall + "%";
+        if (barEl) barEl.style.width = overall + "%";
+        if (brkEl) brkEl.textContent =
+          "Topics: " + t.done + "/" + t.total + " (" + topicPct + "%) • Quizzes: " + q.done + "/" + q.total + " (" + quizPct + "%)";
+      }
+
+      // Search filter (works for topics and quiz blocks)
+      function filterTopics() {
+        var el = document.getElementById("q");
+        var q  = (el && el.value ? el.value : "").toLowerCase();
+        Array.prototype.forEach.call(document.querySelectorAll(".topic, .quiz"), function(node){
+          var show = node.innerText.toLowerCase().indexOf(q) !== -1;
+          node.style.display = show ? "" : "none";
+        });
+      }
+
+      // Wire search input + button
+      var searchInput = document.getElementById("q");
+      var searchBtn   = document.getElementById("searchBtn");
+      if (searchInput) searchInput.addEventListener("input", filterTopics);
+      if (searchBtn)   searchBtn.addEventListener("click", filterTopics);
+
+      // ===== Quiz bank =====
+      var QUIZ_BANK = {
+        core: [
+          { q: "JDK contains:", a: ["JRE + dev tools", "Only JVM", "Only libraries", "Compiler only"], ans: 0 },
+          { q: "Command to run compiled Java bytecode:", a: ["javac", "java", "jar", "jlink"], ans: 1 },
+          { q: "Which is not a primitive?", a: ["int","String","char","boolean"], ans: 1 }
+        ],
+        oop: [
+          { q: "Method overloading is:", a: ["Same name, diff params","Subclass redefining method","Hiding fields","Multiple inheritance"], ans: 0 },
+          { q: "Encapsulation mainly uses:", a: ["public fields","protected fields","private fields + getters/setters","global vars"], ans: 2 },
+          { q: "Abstract class can:", a: ["Be instantiated","Have abstract & concrete methods","Contain only abstract","Must be final"], ans: 1 }
+        ],
+        collections: [
+          { q: "HashMap order is:", a:["Insertion","Sorted","No guaranteed order","Reverse"], ans:2 },
+          { q: "List allows:", a:["Duplicates","Only unique","Only sorted unique","No null"], ans:0 },
+          { q: "Generics remove:", a:["Compile-time type checks","Cast needs","JVM type erasure","Runtime checks"], ans:1 }
+        ],
+        exceptions: [
+          { q: "Checked exceptions:", a:["Extend RuntimeException","Must be declared/handled","Never occur","Only logic errors"], ans:1 },
+          { q: "try-with-resources requires:", a:["AutoCloseable","Serializable","Cloneable","Comparable"], ans:0 },
+          { q: "finally runs:", a:["Only on exceptions","Only on success","Always (except fatal issues)","Never"], ans:2 }
+        ],
+        threads: [
+          { q: "Start a thread by:", a:["new Thread().run()","new Thread().start()","Thread.execute()","new Runnable().start()"], ans:1 },
+          { q: "Synchronization solves:", a:["Deadlocks","Race conditions","Starvation only","Context switching"], ans:1 },
+          { q: "ExecutorService provides:", a:["Manual thread mgmt","Thread pools & task submit","Only timers","UI threads"], ans:1 }
+        ],
+        jdbc: [
+          { q: "Use PreparedStatement for:", a:["DDL only","Safer parameterized queries","Reading files","Thread pools"], ans:1 },
+          { q: "Transaction commit:", a:["Saves changes atomically","Drops schema","Kills connection","Flush cache only"], ans:0 },
+          { q: "ResultSet next() returns:", a:["Row count","Moves cursor","Close connection","Executes query"], ans:1 }
+        ],
+        spring: [
+          { q: "IoC means:", a:["App creates dependencies","Container injects dependencies","Use global singletons","No interfaces"], ans:1 },
+          { q: "Annotate REST controller:", a:["@Controller","@Service","@RestController","@Configuration"], ans:2 },
+          { q: "Inject bean:", a:["@Inject/@Autowired","@RestMapping","@Qualifier only","@Entity"], ans:0 }
+        ]
+      };
+
+      function renderQuiz(moduleId, mountId) {
+        var el = document.getElementById(mountId);
+        if (!el) return;
+        var saved = quizScores[moduleId];
+        var bank = QUIZ_BANK[moduleId];
+
+        var quizHtml = bank.map(function(item, idx){
+          var opts = item.a.map(function(opt, oi){
+            return '<label><input type="radio" name="'+moduleId+'_q'+idx+'" value="'+oi+'"> '+opt+'</label>';
+          }).join("");
+          return '<div class="q"><p><strong>Q'+(idx+1)+'.</strong> '+item.q+'</p>'+opts+'</div>';
+        }).join("");
+
+        var badge = saved
+          ? '<span class="badge '+(saved.score===bank.length ? 'ok' : (saved.score>=Math.ceil(bank.length*0.6)?'warn':'fail'))+'">Last score: '+saved.score+'/'+saved.total+'</span>'
+          : '<span class="badge">Not attempted</span>';
+
+        el.innerHTML =
+          '<div class="quiz">'+
+            '<h4>Quick Quiz ('+moduleId.toUpperCase()+') '+badge+'</h4>'+
+            quizHtml+
+            '<button class="btn" type="button" data-submit-module="'+moduleId+'">Submit Quiz</button>'+
+            '<div id="'+moduleId+'_score" class="score"></div>'+
+          '</div>';
+      }
+
+      // Single handler for all quiz submit buttons
+      document.addEventListener("click", function(e){
+        var btn = e.target.closest('button[data-submit-module]');
+        if (!btn) return;
+        var moduleId = btn.getAttribute('data-submit-module');
+        submitQuiz(moduleId);
+      });
+
+      function submitQuiz(moduleId) {
+        var bank = QUIZ_BANK[moduleId];
+        var score = 0;
+        bank.forEach(function(item, idx){
+          var chosen = document.querySelector('input[name="'+moduleId+'_q'+idx+'"]:checked');
+          if (chosen && Number(chosen.value) === item.ans) score++;
+        });
+        quizScores[moduleId] = { score: score, total: bank.length, ts: Date.now() };
+        try { localStorage.setItem(QUIZ_KEY, JSON.stringify(quizScores)); } catch(e){}
+
+        var el = document.getElementById(moduleId + "_score");
+        var pct = percent(score, bank.length);
+        if (el) el.innerHTML = 'Score: '+score+'/'+bank.length+' ('+pct+'%)';
+
+        renderOverallProgress();
+      }
+
+      // Initial render
+      renderTopicStates();
+      renderOverallProgress();
+      renderQuiz("core", "quiz_core");
+      renderQuiz("oop", "quiz_oop");
+      renderQuiz("collections", "quiz_collections");
+      renderQuiz("exceptions", "quiz_exceptions");
+      renderQuiz("threads", "quiz_threads");
+      renderQuiz("jdbc", "quiz_jdbc");
+      renderQuiz("spring", "quiz_spring");
+    });
+  </script>
+</body>
+</html>

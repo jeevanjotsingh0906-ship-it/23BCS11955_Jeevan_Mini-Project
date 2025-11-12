@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Marks</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1601956178385-9f5391e1106e') no-repeat center center/cover;
+      color: white;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.75);
+      min-height: 100vh;
+      padding: 40px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 10px 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    form {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: none;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid white;
+      text-align: center;
+    }
+
+    th {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <script>
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedIn");
+      window.location.href = "login.html";
+    }
+
+    function allocateSection(marks) {
+      if (marks >= 75) return "A";
+      if (marks >= 50) return "B";
+      return "C";
+    }
+
+    function submitMarks(event) {
+      event.preventDefault();
+
+      const id = document.getElementById("id").value;
+      const name = document.getElementById("name").value;
+      const subject = document.getElementById("subject").value;
+      const marks = parseInt(document.getElementById("marks").value);
+      const section = allocateSection(marks);
+
+      const table = document.getElementById("marksTableBody");
+      const row = table.insertRow();
+      row.innerHTML = `
+        <td>${id}</td>
+        <td>${name}</td>
+        <td>${subject}</td>
+        <td>${marks}</td>
+        <td>${section}</td>
+      `;
+
+      document.getElementById("marksForm").reset();
+    }
+  </script>
+
+  <div class="overlay">
+    <nav>
+      <div><strong>Student Portal</strong></div>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="student.html">Student Details</a>
+        <a href="leave.html">Leave Requests</a>
+        <a href="marks.html">Marks</a>
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+    </nav>
+
+    <h2>Enter Student Marks</h2>
+
+    <form id="marksForm" onsubmit="submitMarks(event)">
+      <label for="id">Student ID:</label>
+      <input type="text" id="id" required />
+
+      <label for="name">Student Name:</label>
+      <input type="text" id="name" required />
+
+      <label for="subject">Subject:</label>
+      <input type="text" id="subject" required />
+
+      <label for="marks">Marks:</label>
+      <input type="number" id="marks" required />
+
+      <button type="submit">Submit Marks</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Subject</th>
+          <th>Marks</th>
+          <th>Section</th>
+        </tr>
+      </thead>
+      <tbody id="marksTableBody"></tbody>
+    </table>
+  </div>
+</body>
+</html>

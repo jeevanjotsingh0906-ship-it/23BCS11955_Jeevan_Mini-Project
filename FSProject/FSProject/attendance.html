@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Attendance</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: url('https://images.unsplash.com/photo-1601956178385-9f5391e1106e') no-repeat center center/cover;
+      color: white;
+      height: 100vh;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 40px;
+      min-height: 100vh;
+      backdrop-filter: blur(5px);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(255, 255, 255, 0.15);
+      padding: 15px 30px;
+      border-radius: 12px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffb347;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      color: #ffe;
+      text-shadow: 2px 2px 4px #000;
+    }
+
+    table {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-collapse: collapse;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    th, td {
+      padding: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
+      text-align: center;
+    }
+
+    th {
+      background-color: rgba(255, 255, 255, 0.2);
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    tr:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      transition: background 0.3s;
+    }
+
+    td input[type="checkbox"] {
+      transform: scale(1.5);
+      cursor: pointer;
+    }
+
+    button {
+      display: block;
+      margin: 30px auto 10px;
+      padding: 12px 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      border: none;
+      border-radius: 25px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      transition: transform 0.2s ease-in-out;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #attendanceResults {
+      margin-top: 30px;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    @media(max-width: 768px) {
+      table, th, td {
+        font-size: 0.9rem;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedIn");
+      window.location.href = "login.html";
+    }
+
+    function saveAttendance() {
+      const ids = [201, 202, 203, 204, 205, 206, 207];
+      let results = "<h3>Attendance Results:</h3><ul>";
+      ids.forEach(id => {
+        const checkbox = document.getElementById("attend_" + id);
+        const status = checkbox.checked ? "✅ Present" : "❌ Absent";
+        results += `<li><strong>ID ${id}</strong>: ${status}</li>`;
+      });
+      results += "</ul>";
+      document.getElementById("attendanceResults").innerHTML = results;
+    }
+  </script>
+
+  <div class="overlay">
+    <nav>
+      <div><strong style="font-size: 1.5rem;">Student Portal</strong></div>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="student.html">Student Details</a>
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+    </nav>
+
+    <h2>Mark Attendance</h2>
+
+    <table>
+      <tr><th>ID</th><th>Name</th><th>Present</th></tr>
+      <tr><td>201</td><td>Piyush Sethi</td><td><input type="checkbox" id="attend_201" /></td></tr>
+      <tr><td>202</td><td>Driti Khurana</td><td><input type="checkbox" id="attend_202" /></td></tr>
+      <tr><td>203</td><td>Sukhman Dutta</td><td><input type="checkbox" id="attend_203" /></td></tr>
+      <tr><td>204</td><td>Jashan</td><td><input type="checkbox" id="attend_204" /></td></tr>
+      <tr><td>205</td><td>Priyanka Kumari</td><td><input type="checkbox" id="attend_205" /></td></tr>
+      <tr><td>206</td><td>Tanishq</td><td><input type="checkbox" id="attend_206" /></td></tr>
+      <tr><td>207</td><td>Adtiya</td><td><input type="checkbox" id="attend_207" /></td></tr>
+    </table>
+
+    <button onclick="saveAttendance()">Save Attendance</button>
+
+    <div id="attendanceResults"></div>
+  </div>
+</body>
+</html>

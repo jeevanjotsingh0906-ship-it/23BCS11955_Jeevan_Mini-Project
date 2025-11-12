@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://images.unsplash.com/photo-1531482615713-2afd69097998') no-repeat center center/cover;
+            color: white;
+        }
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6);
+            min-height: 100vh;
+            padding: 40px;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            margin-top: 30px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            color: white;
+            text-align: center;
+        }
+        th {
+            background-color: rgba(100, 0, 200, 0.6);
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body onload="displayStudents()">
+    <div class="overlay">
+        <nav>
+            <a href="#">Dashboard</a>
+            <div>
+                <a href="#">Attendance</a>
+                <a href="#" class="active">View Students</a>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <h2>Student Details</h2>
+        <table id="studentTable">
+            </table>
+    </div>
+
+    <script>
+        if (localStorage.getItem("loggedIn") !== "true") {
+            alert("You must be logged in to view this page.");
+            window.location.href = "login.html";
+        }
+
+        function logout() {
+            localStorage.removeItem("loggedIn");
+            alert("You have been logged out.");
+            window.location.href = "login.html";
+        }
+
+        const students = [
+            { id: 201, name: "Piyush Sethi", stream: "Science", score: 95, location: "Delhi", branch: "CS" },
+            { id: 202, name: "Driti Khurana", stream: "Commerce", score: 90, location: "Chandigarh", branch: "IT" },
+            { id: 203, name: "Sukhman", stream: "Arts", score: 75, location: "Amritsar", branch: "Psychology" },
+            { id: 204, name: "Jashan", stream: "Science", score: 88, location: "Bathinda", branch: "Engineering" },
+            { id: 205, name: "Priyanka Kumari", stream: "Commerce", score: 92, location: "Patiala", branch: "Finance" },
+            { id: 206, name: "Tanishq", stream: "Science", score: 79, location: "Amritsar", branch: "Biology" },
+            { id: 207, name: "Adtiya", stream: "Engineering", score: 85, location: "Chandigarh", branch: "Mechanical" }
+        ];
+
+        function displayStudents() {
+            try {
+                const table = document.getElementById("studentTable");
+                if (!table) throw new Error("Table element not found.");
+                
+                table.innerHTML = `<tr><th>ID</th><th>Name</th><th>Stream</th><th>Score</th><th>Location</th><th>Branch</th></tr>`;
+                students.forEach(student => {
+                    const row = table.insertRow();
+                    row.innerHTML = `<td>${student.id}</td><td>${student.name}</td><td>${student.stream}</td><td>${student.score}</td><td>${student.location}</td><td>${student.branch}</td>`;
+                });
+            } catch (error) {
+                console.error("Error displaying students:", error);
+                alert("An error occurred while displaying student data. Please try again later.");
+            }
+        }
+    </script>
+</body>
+</html>

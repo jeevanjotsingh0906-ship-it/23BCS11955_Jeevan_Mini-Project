@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Leave Management</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: url('https://images.unsplash.com/photo-1601956178385-9f5391e1106e') no-repeat center center/cover;
+      color: white;
+      height: 100vh;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 40px;
+      min-height: 100vh;
+      backdrop-filter: blur(5px);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 15px 30px;
+      border-radius: 12px;
+      margin-bottom: 40px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffb347;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    form, .leave-list {
+      max-width: 800px;
+      margin: auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      margin-bottom: 40px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-size: 1.1rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: none;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+    }
+
+    .leave-entry {
+      margin-bottom: 20px;
+      padding: 15px;
+      background-color: rgba(255,255,255,0.15);
+      border-radius: 10px;
+    }
+
+    .leave-entry p {
+      margin: 5px 0;
+    }
+
+    .actions {
+      margin-top: 10px;
+    }
+
+    .actions button {
+      margin-right: 10px;
+    }
+
+    .approved {
+      color: #7CFC00;
+    }
+
+    .rejected {
+      color: #FF6347;
+    }
+
+    .pending {
+      color: #FFD700;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedIn");
+      window.location.href = "login.html";
+    }
+
+    function saveLeave(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value;
+      const id = document.getElementById('id').value;
+      const date = document.getElementById('date').value;
+      const reason = document.getElementById('reason').value;
+
+      const leave = {
+        name,
+        id,
+        date,
+        reason,
+        status: "Pending"
+      };
+
+      const leaves = JSON.parse(localStorage.getItem("leaveRequests") || "[]");
+      leaves.push(leave);
+      localStorage.setItem("leaveRequests", JSON.stringify(leaves));
+
+      document.getElementById('leaveForm').reset();
+      displayLeaveRequests();
+    }
+
+    function updateStatus(index, newStatus) {
+      const leaves = JSON.parse(localStorage.getItem("leaveRequests") || "[]");
+      leaves[index].status = newStatus;
+      localStorage.setItem("leaveRequests", JSON.stringify(leaves));
+      displayLeaveRequests();
+    }
+
+    function displayLeaveRequests() {
+      const leaveList = document.getElementById("leaveList");
+      const leaves = JSON.parse(localStorage.getItem("leaveRequests") || "[]");
+      leaveList.innerHTML = leaves.map((leave, index) => `
+        <div class="leave-entry">
+          <p><strong>Name:</strong> ${leave.name}</p>
+          <p><strong>ID:</strong> ${leave.id}</p>
+          <p><strong>Date:</strong> ${leave.date}</p>
+          <p><strong>Reason:</strong> ${leave.reason}</p>
+          <p><strong>Status:</strong> 
+            <span class="${leave.status.toLowerCase()}">${leave.status}</span>
+          </p>
+          <div class="actions">
+            <button onclick="updateStatus(${index}, 'Approved')">Grant</button>
+            <button onclick="updateStatus(${index}, 'Rejected')">Reject</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.onload = displayLeaveRequests;
+  </script>
+
+  <div class="overlay">
+    <nav>
+      <div><strong style="font-size: 1.5rem;">Student Portal</strong></div>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="student.html">Student Details</a>
+        <a href="leave.html">Leave Requests</a>
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+    </nav>
+
+    <h2>Submit Leave Request</h2>
+
+    <form id="leaveForm" onsubmit="saveLeave(event)">
+      <label for="name">Student Name</label>
+      <input type="text" id="name" required />
+
+      <label for="id">Student ID</label>
+      <input type="number" id="id" required />
+
+      <label for="date">Leave Date</label>
+      <input type="date" id="date" required />
+
+      <label for="reason">Reason for Leave</label>
+      <textarea id="reason" required></textarea>
+
+      <button type="submit">Submit Leave</button>
+    </form>
+
+    <div class="leave-list" id="leaveList"></div>
+  </div>
+</body>
+</html>
